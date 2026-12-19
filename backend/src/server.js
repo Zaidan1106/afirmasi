@@ -12,7 +12,7 @@ import affirmationRoutes from './routes/affirmationRoutes.js';
 dotenv.config();
 
 const app = express();
-
+app.set('trust proxy', 1);
 // Middleware
 const allowedOrigins = [
   'http://localhost:5173',
