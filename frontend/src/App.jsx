@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import './App.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API = import.meta.env.VITE_API_URL || '/api';
 
 async function request(path, options = {}) {
   const response = await fetch(`${API}${path}`, {
