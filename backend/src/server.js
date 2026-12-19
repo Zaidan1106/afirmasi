@@ -45,6 +45,30 @@ app.use('/api/auth', authRoutes);
 // Start server
 const PORT = process.env.PORT || 3000;
 
+async function initializeAdminCredentials() {
+    await pool.query(`
+        CREATE TABLE IF NOT EXISTS public.admin_credentials (
+            id SMALLINT PRIMARY KEY CHECK (id = 1),
+            username TEXT NOT NULL,
+            password_hash TEXT NOT NULL,
+            changed_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    `);
+
+    const existing = await pool.query('SELECT id FROM public.admin_credentials WHERE id = 1');
+    if (existing.rowCount === 0) {
+        if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD_HASH) {
+            throw new Error('ADMIN_USERNAME and ADMIN_PASSWORD_HASH must be configured for first-time admin initialization');
+        }
+        await pool.query(
+            `INSERT INTO public.admin_credentials (id, username, password_hash)
+             VALUES (1, $1, $2)`,
+            [process.env.ADMIN_USERNAME, process.env.ADMIN_PASSWORD_HASH]
+        );
+        console.log('Initial admin credentials imported from environment.');
+    }
+}
+
 async function startServer() {
     try {
         await pool.query('SELECT NOW()');

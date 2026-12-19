@@ -909,3 +909,47 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .welcome-content > p br { display: none; }
   .welcome-button { max-width: 100%; padding: 15px 18px; }
 }
+
+/* Dear Zaidan interaction refinements */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  transition: transform .28s ease, box-shadow .28s ease;
+  will-change: transform;
+}
+.navbar.navbar-hidden {
+  transform: translateY(-110%);
+  box-shadow: none;
+}
+.win-card-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.win-card-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #302b260d;
+  border-color: #c9b8a5;
+}
+.win-card-button h3, .win-card-button p { text-align: left; }
+.win-detail-description {
+  max-width: 680px;
+  margin: 0 auto;
+  white-space: pre-wrap;
+  font-size: clamp(15px, 2vw, 19px) !important;
+  line-height: 1.9;
+}
+.win-detail-date { margin-top: 22px; }
+.credential-form { margin-top: 20px; }
+.credential-form .full-button { margin-top: 22px; }
+body.modal-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .navbar, .win-card-button { transition: none; }
+}
