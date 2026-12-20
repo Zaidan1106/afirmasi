@@ -72,15 +72,23 @@ async function initializeAdminCredentials() {
 async function startServer() {
     try {
         await pool.query('SELECT NOW()');
-
         console.log('PostgreSQL connected successfully!');
 
-        app.listen(PORT, () => {
-            console.log(`Server running at http://localhost:${PORT}`);
-        });
+        // Ensure the admin table exists and the initial admin row is created
+        // before accepting login requests. Without this call, /auth/login can
+        // fail with HTTP 500 because admin_credentials does not exist.
+        await initializeAdminCredentials();
+        console.log('Admin credentials table is ready.');
 
+        if (!process.env.JWT_SECRET) {
+            throw new Error('JWT_SECRET is missing from the backend environment');
+        }
+
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
     } catch (error) {
-        console.error('Database connection failed:', error.message);
+        console.error('Server startup failed:', error);
         process.exit(1);
     }
 }
